@@ -8,18 +8,18 @@ import org.junit.Test
 class LyricsOffsetTest {
     @Test
     fun `positive offset delays lyrics`() {
-        assertEquals(8_850L, adjustedLyricsPosition(positionMs = 10_000L, offsetMs = 1_500))
+        assertEquals(8_620L, adjustedLyricsPosition(positionMs = 10_000L, offsetMs = 1_500))
     }
 
     @Test
     fun `negative offset advances lyrics`() {
-        assertEquals(11_850L, adjustedLyricsPosition(positionMs = 10_000L, offsetMs = -1_500))
+        assertEquals(11_620L, adjustedLyricsPosition(positionMs = 10_000L, offsetMs = -1_500))
     }
 
     @Test
     fun `an offset of zero is the baseline, a little ahead of the lyric times`() {
-        assertEquals(10_350L, adjustedLyricsPosition(positionMs = 10_000L, offsetMs = 0))
-        assertEquals(9_650L, adjustedLyricsSeekTarget(lineTimeMs = 10_000L, offsetMs = 0))
+        assertEquals(10_120L, adjustedLyricsPosition(positionMs = 10_000L, offsetMs = 0))
+        assertEquals(9_880L, adjustedLyricsSeekTarget(lineTimeMs = 10_000L, offsetMs = 0))
     }
 
     @Test
@@ -29,7 +29,7 @@ class LyricsOffsetTest {
 
     @Test
     fun `seeking a lyric includes its offset`() {
-        assertEquals(11_150L, adjustedLyricsSeekTarget(lineTimeMs = 10_000L, offsetMs = 1_500))
-        assertEquals(8_150L, adjustedLyricsSeekTarget(lineTimeMs = 10_000L, offsetMs = -1_500))
+        assertEquals(11_380L, adjustedLyricsSeekTarget(lineTimeMs = 10_000L, offsetMs = 1_500))
+        assertEquals(8_380L, adjustedLyricsSeekTarget(lineTimeMs = 10_000L, offsetMs = -1_500))
     }
 }
