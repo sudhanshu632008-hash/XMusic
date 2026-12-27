@@ -107,6 +107,7 @@ class GeniusTest {
         assertEquals("Line 3", lines[5].text)
     }
 
+    @org.junit.Ignore("Live network scraping test against genius.com; unreliable on CI runners")
     @Test
     fun `live genius search and scraping test with noisy titles`() = kotlinx.coroutines.runBlocking {
         println("--- TEST 1: Queen - Bohemian Rhapsody (Official Video) ---")

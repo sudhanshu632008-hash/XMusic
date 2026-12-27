@@ -83,7 +83,7 @@ object SyncPolicy {
         "custom_library_grid_columns", "custom_library_grid_columns_songs", "custom_library_grid_columns_artists",
         "custom_library_grid_columns_albums",
         // Caches and runtime state, not choices.
-        "last_version_code", "last_player_screen", "app_icon_retired_migrated",
+        "last_version_code", "last_player_screen", "app_icon_retired_migrated", "last_seen_telegram_banner_version",
         "custom_last_speed_dial", "custom_last_podcast_dial", "custom_last_dial_new_releases",
         "custom_podcast_shows_for_you", "custom_podcast_shows_title", "custom_podcast_shows_listener",
         // What was searched on this device: history, like the play history files.
@@ -172,6 +172,9 @@ object SyncPolicy {
         "custom_mini_player_shape", "custom_seasonal_decorations", "custom_mini_player_color",
         "custom_quick_theme_selected", "custom_quick_theme_custom", "custom_skipped_update", "custom_app_font",
         "custom_allo_weight", "custom_allo_roundness", "custom_allo_optical_size",
+        "smart_track_buffering", "pixelated_font_enabled", "pixelated_font_scale",
+        "tap_to_play_home_cards", "swipe_down_dismiss_mini_player", "prefer_music_version_only",
+        "custom_swipe_to_skip",
         // The dials (pins are in DIAL_PINS).
         "custom_speed_dials", "custom_artist_dial", "custom_feeling_lucky", "custom_lucky_die_style",
         "custom_mixes_dial", "custom_hidden_from_dial", "custom_dial_hidden_labels", "custom_dial_pin_icon",
