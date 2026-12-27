@@ -1,0 +1,47 @@
+name: X Music Native — Fresh Build
+
+on:
+  push:
+    branches:
+      - rebuild/xmusic-native-from-zero
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'xmusic/**'
+      - '.github/workflows/xmusic-native-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xmusic-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android:
+    name: Independent X Music Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build fresh native APK
+        run: chmod +x ./gradlew && ./gradlew -p xmusic :app:assembleDebug --stacktrace
+      - name: Run unit tests
+        run: ./gradlew -p xmusic :app:testDebugUnitTest --stacktrace
+      - name: Upload fresh X Music APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: xmusic-native-debug
+          path: xmusic/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
