@@ -29,12 +29,12 @@ jobs:
           java-version: "17"
           distribution: temurin
 
-      - name: Set up Android SDK, NDK 27 & CMake 3.22.1
-        uses: android-actions/setup-android@v3
-      - name: Install SDK 37, Build Tools, NDK, and CMake
+      - name: Install SDK 37, Build Tools, NDK 27 & CMake 3.22.1
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager \
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" \
             "platforms;android-37" \
             "build-tools;35.0.0" \
             "ndk;27.0.12077973" \

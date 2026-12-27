@@ -28,12 +28,12 @@ jobs:
           java-version: "17"
           distribution: temurin
 
-      - name: Set up Android SDK (API 37 + Build Tools)
-        uses: android-actions/setup-android@v3
-      - name: Install Android SDK components
+      - name: Install Android SDK (API 37 + Build Tools)
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-37" "build-tools;35.0.0"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-37" "build-tools;35.0.0"
 
       - name: Set up Gradle & Persistent Cache
         uses: gradle/actions/setup-gradle@v4
@@ -75,12 +75,12 @@ jobs:
           java-version: "17"
           distribution: temurin
 
-      - name: Set up Android SDK, NDK 27 & CMake 3.22.1
-        uses: android-actions/setup-android@v3
-      - name: Install SDK 37, Build Tools, NDK, and CMake
+      - name: Install SDK 37, Build Tools, NDK 27 & CMake 3.22.1
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager \
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" \
             "platforms;android-37" \
             "build-tools;35.0.0" \
             "ndk;27.0.12077973" \
@@ -129,12 +129,12 @@ jobs:
           java-version: "17"
           distribution: temurin
 
-      - name: Set up Android SDK, NDK 27 & CMake 3.22.1
-        uses: android-actions/setup-android@v3
-      - name: Install SDK 37, Build Tools, NDK, and CMake
+      - name: Install SDK 37, Build Tools, NDK 27 & CMake 3.22.1
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager \
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" \
             "platforms;android-37" \
             "build-tools;35.0.0" \
             "ndk;27.0.12077973" \
