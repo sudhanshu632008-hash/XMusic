@@ -90,7 +90,7 @@ class GlassOptionsTest {
             for (set in listOf(dark, light)) {
                 assertEquals(0.9f, set.transparency.value, 0f)
                 assertEquals(6f, set.blur.value, 0f)
-                assertEquals(0.9f, set.saturation.value, 0f)
+                assertEquals(1.35f, set.saturation.value, 0f)
             }
             assertEquals(GlassTint.BLACK, dark.tint.value)
             assertEquals(0.3f, dark.darkness.value, 0f)
