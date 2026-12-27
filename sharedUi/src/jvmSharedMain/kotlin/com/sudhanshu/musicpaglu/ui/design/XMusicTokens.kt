@@ -9,20 +9,20 @@ import androidx.compose.ui.unit.dp
 /**
  * Restrained visual tokens for X Music.
  *
- * Designed around clear typographic hierarchy, high-contrast surfaces,
- * and purposeful elevation rather than uniform pill-rounding or heavy glass.
+ * AMOLED-first surfaces, crisp typography, and purposeful elevation.
+ * Motion and component styling should remain subtle and functional.
  */
 @Immutable
 object XMusicColors {
-    // Dark palette (obsidian slate, avoiding harsh pure #000000 crush)
-    val DarkBackground = Color(0xFF0B0D12)
-    val DarkSurface = Color(0xFF12151E)
-    val DarkSurfaceElevated = Color(0xFF1A1E29)
-    val DarkOutline = Color(0xFF252A38)
-    val DarkOnSurface = Color(0xFFF5F7FA)
-    val DarkOnSurfaceMuted = Color(0xFF8B95A7)
+    // Dark palette: true-black AMOLED foundation with distinct lifted surfaces.
+    val DarkBackground = Color(0xFF000000)
+    val DarkSurface = Color(0xFF090909)
+    val DarkSurfaceElevated = Color(0xFF141414)
+    val DarkOutline = Color(0xFF262626)
+    val DarkOnSurface = Color(0xFFF7F7F7)
+    val DarkOnSurfaceMuted = Color(0xFF969696)
 
-    // Light palette (soft neutral paper, avoiding stark glare)
+    // Light palette: neutral paper with readable contrast.
     val LightBackground = Color(0xFFF4F5F7)
     val LightSurface = Color(0xFFFFFFFF)
     val LightSurfaceElevated = Color(0xFFE8EBF0)
@@ -30,9 +30,9 @@ object XMusicColors {
     val LightOnSurface = Color(0xFF0F1218)
     val LightOnSurfaceMuted = Color(0xFF5C6575)
 
-    // Brand accent (acoustic teal; used sparingly for active indicators & focus)
-    val Accent = Color(0xFF14B8A6)
-    val AccentMuted = Color(0x2614B8A6)
+    // X Music accent: restrained electric lime for active states and focus.
+    val Accent = Color(0xFFC6F36B)
+    val AccentMuted = Color(0x26C6F36B)
     val Favorite = Color(0xFFFA2D48)
 }
 
