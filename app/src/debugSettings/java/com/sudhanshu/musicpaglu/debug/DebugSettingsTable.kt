@@ -252,7 +252,7 @@ internal object DebugSettingsTable {
         float("pixelated_font_scale", { com.sudhanshu.musicpaglu.data.settings.AppSettings.pixelatedFontScale.value }, com.sudhanshu.musicpaglu.data.settings.AppSettings::setPixelatedFontScale),
         bool("tap_to_play_home_cards", { com.sudhanshu.musicpaglu.data.settings.AppSettings.tapToPlayHomeCards.value }, com.sudhanshu.musicpaglu.data.settings.AppSettings::setTapToPlayHomeCards),
         bool("swipe_down_dismiss_mini_player", { com.sudhanshu.musicpaglu.data.settings.AppSettings.swipeDownToDismissMiniPlayer.value }, com.sudhanshu.musicpaglu.data.settings.AppSettings::setSwipeDownToDismissMiniPlayer),
-        int("last_seen_telegram_banner_version", { com.sudhanshu.musicpaglu.data.settings.AppSettings.lastSeenTelegramBannerVersion.value }, com.sudhanshu.musicpaglu.data.settings.AppSettings::setLastSeenTelegramBannerVersion),
+        int("last_seen_telegram_banner_version", { com.sudhanshu.musicpaglu.data.settings.AppSettings.lastSeenTelegramBannerVersion.value }, com.sudhanshu.musicpaglu.data.settings.AppSettings::markTelegramBannerSeen),
         bool("prefer_music_version_only", { com.sudhanshu.musicpaglu.data.settings.AppSettings.preferMusicVersionOnly.value }, com.sudhanshu.musicpaglu.data.settings.AppSettings::setPreferMusicVersionOnly),
         bool("swipe_to_skip", { com.sudhanshu.musicpaglu.data.settings.CustomizationSettings.swipeToSkip.value }, com.sudhanshu.musicpaglu.data.settings.CustomizationSettings::setSwipeToSkip),
     )
