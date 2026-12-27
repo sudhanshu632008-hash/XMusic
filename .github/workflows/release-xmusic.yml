@@ -29,16 +29,16 @@ jobs:
           java-version: "17"
           distribution: temurin
 
-      - name: Install SDK 37, Build Tools, NDK 27 & CMake 3.22.1
+      - name: Install Build Tools, NDK 27 & CMake 3.22.1
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" \
-            "platforms;android-37" \
             "build-tools;35.0.0" \
             "ndk;27.0.12077973" \
             "cmake;3.22.1"
+          "$SDKMANAGER" --channel=3 "platforms;android-37" || echo "Letting AGP resolve compileSdk 37 automatically"
 
       - name: Set up Gradle & Persistent Cache
         uses: gradle/actions/setup-gradle@v4
