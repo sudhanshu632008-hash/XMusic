@@ -104,7 +104,7 @@ private const val PILL_UNTIL_DARK = 0.2f
 private const val PILL_UNTIL_LIGHT = 0.12f
 
 /** What the panel is filled with once it has left the pill behind. */
-private val PanelFill = Color(0xFF151517)
+private val PanelFill = com.sudhanshu.musicpaglu.ui.design.XMusicColors.DarkBackground
 
 /** The corner the panel rounds to on its way up, as a sheet's top corners do. */
 private val SHEET_CORNER = 22.dp

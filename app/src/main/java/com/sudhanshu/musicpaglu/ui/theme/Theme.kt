@@ -30,39 +30,43 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.sudhanshu.musicpaglu.R
 
-// Apple Music's signature red. No longer the primary accent, but kept for the
-// spots (Replay's rank badge) that want that specific red regardless of theme.
-val AccentRed = Color(0xFFFA2D48)
+import com.sudhanshu.musicpaglu.ui.design.XMusicColors
+
+// Apple Music's signature red. Kept for explicit rank/favorite accents.
+val AccentRed = XMusicColors.Favorite
 
 private val DarkColors = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = XMusicColors.DarkOnSurface,
+    onPrimary = XMusicColors.DarkBackground,
+    secondary = XMusicColors.Accent,
+    onSecondary = XMusicColors.DarkBackground,
+    background = XMusicColors.DarkBackground,
+    onBackground = XMusicColors.DarkOnSurface,
+    surface = XMusicColors.DarkSurface,
+    onSurface = XMusicColors.DarkOnSurface,
+    surfaceVariant = XMusicColors.DarkSurfaceElevated,
+    onSurfaceVariant = XMusicColors.DarkOnSurfaceMuted,
+    outline = XMusicColors.DarkOutline,
 )
 
 /**
- * The Light theme's page: a soft grey rather than pure white, which glared.
- * Its cards, rows and sheets ([surface], [surfaceVariant]) stay lighter than
- * it, so they still stand off the page.
+ * The Light theme's page: a soft neutral paper rather than stark white,
+ * so cards and sheets stand off the page with clean contrast.
  */
-val LightBackground = Color(0xFFEDEDED)
+val LightBackground = XMusicColors.LightBackground
 
 private val LightColors = lightColorScheme(
-    primary = Color.Black,
-    onPrimary = Color.White,
-    background = LightBackground,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
-    onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    primary = XMusicColors.LightOnSurface,
+    onPrimary = XMusicColors.LightSurface,
+    secondary = XMusicColors.Accent,
+    onSecondary = XMusicColors.LightSurface,
+    background = XMusicColors.LightBackground,
+    onBackground = XMusicColors.LightOnSurface,
+    surface = XMusicColors.LightSurface,
+    onSurface = XMusicColors.LightOnSurface,
+    surfaceVariant = XMusicColors.LightSurfaceElevated,
+    onSurfaceVariant = XMusicColors.LightOnSurfaceMuted,
+    outline = XMusicColors.LightOutline,
 )
 
 /** The Vibrant theme's background where the app is in it; null otherwise. */

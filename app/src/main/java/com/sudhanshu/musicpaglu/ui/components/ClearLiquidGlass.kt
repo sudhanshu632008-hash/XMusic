@@ -132,14 +132,15 @@ internal fun Modifier.clearLiquidGlass(
             )
         },
         onDrawBackdrop = { draw ->
-            drawRect(if (dark) Color(0xFF0A0A0C) else Color(0xFFEDEDED))
+            drawRect(
+                if (dark) com.sudhanshu.musicpaglu.ui.design.XMusicColors.DarkBackground
+                else com.sudhanshu.musicpaglu.ui.design.XMusicColors.LightBackground
+            )
             draw()
         },
         onDrawSurface = { drawRect(color = surfaceColor, size = size) },
         exportedBackdrop = exportedBackdrop,
-        // Full resolution unless Glass quality says less: there is next to no
-        // blur to hide an upscale, and the rim light is a pixel or two wide.
-        backdropScale = resolution,
+        backdropScale = resolution.coerceAtMost(0.65f),
     )
 }
 
