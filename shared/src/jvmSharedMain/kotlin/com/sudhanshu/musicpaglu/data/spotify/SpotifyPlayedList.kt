@@ -29,8 +29,8 @@ import kotlinx.serialization.json.putJsonObject
  */
 object SpotifyPlayedList {
 
-    const val NAME = "Played in Music Paglu"
-    const val DESCRIPTION = "Songs played in Music Paglu. Kept up to date by the app to help your recommendations."
+    const val NAME = "Played in X Music"
+    const val DESCRIPTION = "Songs played in X Music. Kept up to date by the app to help your recommendations."
 
     const val CREATE_URL = "https://api.spotify.com/v1/me/playlists"
 
